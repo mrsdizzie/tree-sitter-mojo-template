@@ -70,11 +70,6 @@
     "fields": {}
   },
   {
-    "type": "short_perl_code",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "shorthand_comment",
     "named": true,
     "fields": {},
@@ -137,6 +132,7 @@
   {
     "type": "template",
     "named": true,
+    "root": true,
     "fields": {},
     "children": {
       "multiple": true,
@@ -223,6 +219,10 @@
   },
   {
     "type": "content",
+    "named": true
+  },
+  {
+    "type": "short_perl_code",
     "named": true
   }
 ]

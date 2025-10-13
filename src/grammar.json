@@ -1,4 +1,5 @@
 {
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/grammar.schema.json",
   "name": "mojo_template",
   "rules": {
     "template": {
@@ -227,7 +228,7 @@
           "type": "ALIAS",
           "content": {
             "type": "SYMBOL",
-            "name": "perl_code"
+            "name": "short_perl_code"
           },
           "named": true,
           "value": "comment"
@@ -241,34 +242,18 @@
         "members": [
           {
             "type": "PATTERN",
-            "value": "[^%\\n]+"
+            "value": "[^%]+"
           },
           {
             "type": "PATTERN",
             "value": "%"
-          },
-          {
-            "type": "PATTERN",
-            "value": "%>"
-          },
-          {
-            "type": "PATTERN",
-            "value": "%=[^>]"
           }
         ]
       }
     },
     "short_perl_code": {
-      "type": "REPEAT1",
-      "content": {
-        "type": "CHOICE",
-        "members": [
-          {
-            "type": "PATTERN",
-            "value": "[^\\n]+"
-          }
-        ]
-      }
+      "type": "PATTERN",
+      "value": "[^\\n]+\\n?"
     },
     "content": {
       "type": "PATTERN",
@@ -280,6 +265,6 @@
   "precedences": [],
   "externals": [],
   "inline": [],
-  "supertypes": []
+  "supertypes": [],
+  "reserved": {}
 }
-

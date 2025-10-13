@@ -1,0 +1,323 @@
+=================================
+Bracketed Code
+=================================
+<% my $var = 1; %>
+---
+(template
+  (bracketed_perl_code
+	(perl_code)))
+=================================
+Bracketed Code 2 perl expression
+=================================
+<%= "Hello, World!" %>
+---
+(template
+  (bracketed_perl_expression
+	(perl_code)))
+=================================
+Bracketed Code 3 perl expression escaped
+=================================
+<%== b('<div>excluded!</div>') %>
+---
+(template
+  (bracketed_perl_expression_escaped
+	(perl_code)))
+=================================
+Bracketed Code 4 perl expression escaped trim newline
+=================================
+<%== 'an equals before the closing tag means to trim Whitespace characters around tags' =%>
+---
+(template
+  (bracketed_perl_expression_escaped
+  (perl_code)))
+=================================
+Bracketed Code 5 allow = as part of code
+=================================
+<%== $say '2+2 = 4' =%>
+---
+(template
+	(bracketed_perl_expression_escaped
+	(perl_code)))
+=================================
+Bracketed Code 6 allow % as part of code
+=================================
+<%== my %test = (); =%>
+---
+(template
+	(bracketed_perl_expression_escaped
+	(perl_code)))
+=================================
+Bracketed Comment
+=================================
+<%# This is a comment %>
+---
+(template
+  (bracketed_comment
+	(comment)))
+
+=================================
+Shorthand Code
+=================================
+% say $mt->render(<<'EOF', [1 .. 13], 'Hello World!');
+---
+(template
+  (shorthand_perl_code
+	(short_perl_code)))
+=================================
+Shorthand Code 2 perl expression
+=================================
+%= "Hello, World!";
+---
+(template
+  (shorthand_perl_expression
+	(short_perl_code)))
+=================================
+Shorthand Code 3 perl expression escaped
+=================================
+%== "Hello, World!";
+---
+(template
+  (shorthand_perl_expression_escaped
+	(short_perl_code)))
+=================================
+Shorthand Code 4 allow % character
+=================================
+% my %test = ();
+---
+(template
+	(shorthand_perl_code
+	(short_perl_code)))
+=================================
+Shorthand Code 5 pathological %= as part of code
+=================================
+% my $string = 'test%=test';
+---
+(template
+	(shorthand_perl_code
+	(short_perl_code)))
+
+=================================
+Shorthand Comment
+=================================
+%# This is a comment
+---
+(template
+  (shorthand_comment
+	(comment)))
+
+=================================
+Content
+=================================
+<!DOCTYPE html>
+<html lang="en">
+  <head><% say $title%></head>
+  <body></body>
+</html>
+---
+(template
+  (content)
+  (bracketed_perl_code
+	(perl_code))
+  (content))
+  
+=================================
+Mixed Content
+=================================
+<!DOCTYPE html>
+<html lang="en">
+  <head><% say $title%></head>
+  <body>
+  Hello % say $name; <bogus not content>
+  </body>
+</html>
+---
+(template
+(content)
+(bracketed_perl_code
+  (perl_code))
+(content)
+(shorthand_perl_code
+  (short_perl_code))
+(content))
+=================================
+Shorthand Code with comment doesn't affect next line
+=================================
+% my $name = 'test'; # this is a comment
+% my $other = 'value';
+---
+(template
+  (shorthand_perl_code
+    (short_perl_code))
+  (shorthand_perl_code
+    (short_perl_code)))
+
+=================================
+Multiple shorthand lines with mixed comments
+=================================
+% my $x = 1;
+% my $y = 2; # comment here
+% my $z = 3;
+---
+(template
+  (shorthand_perl_code
+    (short_perl_code))
+  (shorthand_perl_code
+    (short_perl_code))
+  (shorthand_perl_code
+    (short_perl_code)))
+
+=================================
+Bracketed code with comment doesn't affect content
+=================================
+<% my $var = 1; # comment %>
+<p>This should be content</p>
+<% my $other = 2; %>
+---
+(template
+  (bracketed_perl_code
+    (perl_code))
+  (content)
+  (bracketed_perl_code
+    (perl_code)))
+=================================
+Whitespace only in bracketed code
+=================================
+<%   %>
+---
+(template
+  (bracketed_perl_code
+    (perl_code)))
+
+=================================
+Newline inside bracketed code
+=================================
+<% my $x = 1;
+   my $y = 2; %>
+---
+(template
+  (bracketed_perl_code
+    (perl_code)))
+
+=================================
+Escaped closing with code after
+=================================
+<% say "test" =%>more content
+---
+(template
+  (bracketed_perl_code
+    (perl_code))
+  (content))
+
+=================================
+Content with < but no %
+=================================
+<div>test</div>
+---
+(template
+  (content))
+
+=================================
+Adjacent bracketed tags
+=================================
+<% my $x = 1; %><%= $x %>
+---
+(template
+  (bracketed_perl_code
+    (perl_code))
+  (bracketed_perl_expression
+    (perl_code)))
+
+=================================
+Shorthand at start of file
+=================================
+% my $first = 1;
+---
+(template
+  (shorthand_perl_code
+    (short_perl_code)))
+
+=================================
+Shorthand at end of file without newline
+=================================
+% my $last = 1;
+---
+(template
+  (shorthand_perl_code
+    (short_perl_code)))
+
+=================================
+Empty file
+=================================
+
+---
+(template)
+
+=================================
+Content only
+=================================
+Just plain text with no code
+---
+(template
+  (content))
+
+=================================
+Mixed: content, shorthand, bracketed, comment
+=================================
+<html>
+% my $var = 1;
+<body><%= $var %></body>
+%# comment
+</html>
+---
+(template
+  (content)
+  (shorthand_perl_code
+    (short_perl_code))
+  (content)
+  (bracketed_perl_expression
+    (perl_code))
+  (content)
+  (shorthand_comment
+    (comment))
+  (content))
+
+=================================
+Nested HTML-like structures in content
+=================================
+<div><span><a href="#">link</a></span></div>
+---
+(template
+  (content))
+
+=================================
+Perl string with <%= inside
+=================================
+<% my $str = 'has <%= inside'; %>
+---
+(template
+  (bracketed_perl_code
+    (perl_code)))
+
+=================================
+Comment with special characters
+=================================
+%# Comment with <% and %> and %= sequences
+---
+(template
+  (shorthand_comment
+    (comment)))
+
+=================================
+Multiple consecutive comments
+=================================
+%# First comment
+%# Second comment
+%# Third comment
+---
+(template
+  (shorthand_comment
+    (comment))
+  (shorthand_comment
+    (comment))
+  (shorthand_comment
+    (comment)))

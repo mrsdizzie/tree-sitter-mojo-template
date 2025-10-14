@@ -14,17 +14,22 @@ Designed to work by injecting existing HTML and perl tree-sitter grammars where 
 Via [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter/tree/main)
 
 ```lua
+vim.filetype.add({
+	extension = {
+		["html.ep"] = "mojo-template",
+	},
+})
 vim.treesitter.language.register("mojo_template", "mojo-template")
 vim.api.nvim_create_autocmd("User", {
-    pattern = "TSUpdate",
-    callback = function()
-        require("nvim-treesitter.parsers").mojo_template = {
-            install_info = {
-                url = "https://github.com/mrsdizzie/tree-sitter-mojo-template",
-                queries = "queries/",
-            },
-        }
-    end,
+	pattern = "TSUpdate",
+	callback = function()
+		require("nvim-treesitter.parsers").mojo_template = {
+			install_info = {
+				url = "https://github.com/mrsdizzie/tree-sitter-mojo-template",
+				queries = "queries/",
+			},
+		}
+	end,
 })
 ```
 

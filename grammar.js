@@ -5,38 +5,31 @@ module.exports = grammar({
     template: ($) =>
       repeat(
         choice(
-          $.shorthand_perl_code,
-          $.shorthand_perl_expression,
-          $.shorthand_perl_expression_escaped,
           $.shorthand_comment,
-          $.bracketed_perl_code,
-          $.bracketed_perl_expression,
-          $.bracketed_perl_expression_escaped,
+          $.shorthand_perl_expression_escaped,
+          $.shorthand_perl_expression,
+          $.shorthand_perl_code,
           $.bracketed_comment,
+          $.bracketed_perl_expression_escaped,
+          $.bracketed_perl_expression,
+          $.bracketed_perl_code,
           $.content,
+          $._newline,
         ),
       ),
-
+    _newline: ($) => /\n/,
     bracketed_perl_code: ($) =>
-      seq("<%", optional($.perl_code), choice("%>", "=%>")),
-
+      seq(token("<%"), optional($.perl_code), choice(token("%>"), token("=%>"))),
     bracketed_perl_expression: ($) =>
-      seq("<%=", optional($.perl_code), choice("%>", "=%>")),
-
+      seq(token("<%="), optional($.perl_code), choice(token("%>"), token("=%>"))),
     bracketed_perl_expression_escaped: ($) =>
-      seq("<%==", optional($.perl_code), choice("%>", "=%>")),
-
+      seq(token("<%=="), optional($.perl_code), choice(token("%>"), token("=%>"))),
     bracketed_comment: ($) =>
-      seq("<%#", optional(alias($.perl_code, $.comment)), "%>"),
-
-    shorthand_perl_code: ($) => seq("%", $.short_perl_code),
-
-    shorthand_perl_expression: ($) => seq("%=", $.short_perl_code),
-
-    shorthand_perl_expression_escaped: ($) => seq("%==", $.short_perl_code),
-
-    shorthand_comment: ($) => seq("%#", alias($.short_perl_code, $.comment)),
-
+      seq(token("<%#"), optional(alias($.perl_code, $.comment)), token("%>")),
+    shorthand_perl_code: ($) => seq(token("%"), $.short_perl_code),
+    shorthand_perl_expression: ($) => seq(token("%="), $.short_perl_code),
+    shorthand_perl_expression_escaped: ($) => seq(token("%=="), $.short_perl_code),
+    shorthand_comment: ($) => seq(token("%#"), alias($.short_perl_code, $.comment)),
     perl_code: ($) =>
       repeat1(
         choice(
@@ -45,7 +38,6 @@ module.exports = grammar({
         ),
       ),
     short_perl_code: ($) => /[^\n]+\n?/,
-
-    content: ($) => /(?:[^<%]+|<[^%])*?/,
+    content: ($) => /(?:[^<%]+|<[^%])+/,
   },
 });

@@ -1,4 +1,4 @@
-module github.com/tree-sitter/tree-sitter-mojo_template
+module github.com/mrsdizzie/tree-sitter-mojo-template
 
 go 1.22
 

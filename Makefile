@@ -3,8 +3,8 @@ $(error Windows is not supported)
 endif
 
 LANGUAGE_NAME := tree-sitter-mojo-template
-HOMEPAGE_URL := https://github.com/tree-sitter/tree-sitter-mojo_template
-VERSION := 0.1.0
+HOMEPAGE_URL := https://github.com/mrsdizzie/tree-sitter-mojo-template
+VERSION := 0.1.1
 
 # repository
 SRC_DIR := src

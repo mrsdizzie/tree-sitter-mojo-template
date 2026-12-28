@@ -1,9 +1,9 @@
 cmake_minimum_required(VERSION 3.13)
 
 project(tree-sitter-mojo-template
-        VERSION "0.1.0"
+        VERSION "0.1.1"
         DESCRIPTION "Parser for perl Mojolicious template files aka Mojo::Template"
-        HOMEPAGE_URL "https://github.com/tree-sitter/tree-sitter-mojo_template"
+        HOMEPAGE_URL "https://github.com/mrsdizzie/tree-sitter-mojo-template"
         LANGUAGES C)
 
 option(BUILD_SHARED_LIBS "Build using shared libraries" ON)

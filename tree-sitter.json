@@ -7,14 +7,14 @@
       "title": "mojo-template",
       "scope": "source.mojo_template",
       "file-types": [
-        "mojo_template"
+        "ep"
       ],
       "injection-regex": "^mojo_template$",
       "class-name": "TreeSitterMojoTemplate"
     }
   ],
   "metadata": {
-    "version": "0.1.0",
+    "version": "0.1.1",
     "license": "MIT",
     "description": "Parser for perl Mojolicious template files aka Mojo::Template",
     "authors": [
@@ -25,7 +25,7 @@
       }
     ],
     "links": {
-      "repository": "https://github.com/tree-sitter/tree-sitter-mojo_template"
+      "repository": "https://github.com/mrsdizzie/tree-sitter-mojo-template"
     }
   },
   "bindings": {

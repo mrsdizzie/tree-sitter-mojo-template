@@ -321,3 +321,44 @@ Multiple consecutive comments
     (comment))
   (shorthand_comment
     (comment)))
+
+=================================
+Bracketed expression escaped with include
+=================================
+<%== include "job/status_$state" %>
+---
+(template
+  (bracketed_perl_expression_escaped
+    (perl_code)))
+
+=================================
+Bracketed expression escaped with include trimmed
+=================================
+<%== include "job/status_$state" =%>
+---
+(template
+  (bracketed_perl_expression_escaped
+    (perl_code)))
+
+=================================
+Bracketed expression escaped adjacent to content
+=================================
+<p><%== include "job/status_$state" %></p>
+---
+(template
+  (content)
+  (bracketed_perl_expression_escaped
+    (perl_code))
+  (content))
+
+=================================
+Adjacent bracketed tags no blank line
+=================================
+<% my $state = 1; %>
+<%== include "job/status_$state" %>
+---
+(template
+  (bracketed_perl_code
+    (perl_code))
+  (bracketed_perl_expression_escaped
+    (perl_code)))
